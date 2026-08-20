@@ -7,7 +7,7 @@ package units
 //
 // The reference (h = 0) is dry air and liquid water at 0 °C.
 func Enthalpy(T, W float64) float64 {
-	return CpDA*T + W*(Hfg0+CpV*T)
+	return CpDA*T + applyLatent(W*(Hfg0+CpV*T))
 }
 
 // TemperatureFromEnthalpy inverts Enthalpy, returning the dry-bulb
