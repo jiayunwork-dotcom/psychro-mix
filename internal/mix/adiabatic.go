@@ -38,7 +38,7 @@ func Mix(in MixIn) (Result, error) {
 
 	m1, m2 := in.A.MDA, in.B.MDA
 	wm := (m1*sa.W + m2*sb.W) / (m1 + m2)
-	hm := (m1*sa.H + m2*sb.H) / (m1 + m2)
+	hm := applyHm((m1*sa.H + m2*sb.H) / (m1 + m2))
 	tm := units.TemperatureFromEnthalpy(hm, wm)
 	phim, err := state.RHFromState(tm, wm, in.A.P)
 	if err != nil {
