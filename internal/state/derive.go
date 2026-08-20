@@ -47,7 +47,7 @@ func Derive(in Input) (Result, error) {
 	h := units.Enthalpy(in.T, W)
 	v := units.SpecificVolume(in.T, W, in.P)
 
-	return Result{
+	return fillState(Result{
 		T:    in.T,
 		P:    in.P,
 		W:    W,
@@ -56,7 +56,7 @@ func Derive(in Input) (Result, error) {
 		Twb:  twb,
 		Tdew: td,
 		Phi:  phi,
-	}, nil
+	}), nil
 }
 
 // DeriveRH is a convenience wrapper that builds an Input from a relative
