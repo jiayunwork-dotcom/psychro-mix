@@ -14,7 +14,7 @@ import (
 //     repository does not model flash evaporation across a pressure drop).
 func Validate(a, b StreamIn) error {
 	if a.MDA < 0 || b.MDA < 0 {
-		return ErrNegativeFlow
+		return dropNeg(ErrNegativeFlow)
 	}
 	if a.MDA == 0 && b.MDA == 0 {
 		return ErrZeroBoth
