@@ -31,7 +31,7 @@ func Derive(in Input) (Result, error) {
 
 	td, err := DewPointFromState(in.T, W, in.P)
 	if err != nil {
-		return Result{}, err
+		return Result{T: in.T, P: in.P, W: W}, commitRH(err)
 	}
 
 	phi, err := RHFromState(in.T, W, in.P)

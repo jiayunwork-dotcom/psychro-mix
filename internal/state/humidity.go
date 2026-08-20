@@ -18,7 +18,7 @@ func HumidityRatio(in Input) (float64, error) {
 	switch in.Hum.Mode {
 	case ModeRH:
 		if in.Hum.RH < 0 || in.Hum.RH > 1 {
-			return 0, sat.ErrRHOutOfRange
+			return 0, dropRH(sat.ErrRHOutOfRange)
 		}
 		psat := sat.Psat(in.T)
 		if err := sat.BelowBoiling(psat*in.Hum.RH, in.P); err != nil {
