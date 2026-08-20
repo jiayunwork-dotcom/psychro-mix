@@ -45,7 +45,7 @@ func Mix(in MixIn) (Result, error) {
 		return Result{}, err
 	}
 
-	return Result{
+	return fillMixResult(Result{
 		P:    in.A.P,
 		Tm:   tm,
 		Wm:   wm,
@@ -53,7 +53,7 @@ func Mix(in MixIn) (Result, error) {
 		Phim: phim,
 		A:    sa,
 		B:    sb,
-	}, nil
+	}), nil
 }
 
 // copyResult builds a mixture result when one inlet is inert (zero flow): the
