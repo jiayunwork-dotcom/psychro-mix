@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>psychro-mix · 湿空气状态与绝热混合</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <header>
+    <h1>psychro-mix</h1>
+    <p class="sub">湿空气状态核算与两股气流绝热混合 (T–W 示意)</p>
+  </header>
+
+  <main>
+    <section class="card">
+      <h2>① 单股状态</h2>
+      <div class="row">
+        <button id="loadExample">加载示例 summer.json</button>
+        <button id="computeState">计算状态</button>
+      </div>
+      <div class="grid">
+        <label>干球温度 T (°C)<input id="st_t" type="number" step="0.1" value="25" /></label>
+        <label>气压 P (kPa)<input id="st_p" type="number" step="0.1" value="101.325" /></label>
+        <label>湿度模式
+          <select id="st_mode">
+            <option value="rh">相对湿度 φ</option>
+            <option value="twb">湿球温度</option>
+            <option value="tdew">露点温度</option>
+          </select>
+        </label>
+        <label>湿度值<input id="st_hum" type="number" step="0.01" value="0.5" /></label>
+      </div>
+      <table id="stateTable" class="result">
+        <thead><tr><th>W</th><th>h</th><th>v</th><th>Twb</th><th>Tdew</th><th>φ</th></tr></thead>
+        <tbody><tr><td colspan="6" class="hint">点「计算状态」</td></tr></tbody>
+      </table>
+      <p id="stateError" class="error"></p>
+    </section>
+
+    <section class="card">
+      <h2>② 两股绝热混合</h2>
+      <div class="row">
+        <button id="computeMix">混合 A + B</button>
+      </div>
+
+      <div class="streams">
+        <fieldset>
+          <legend>气流 A</legend>
+          <label>干空气流量 mda<input id="a_mda" type="number" step="0.1" value="1.0" /></label>
+          <label>T (°C)<input id="a_t" type="number" step="0.1" value="25" /></label>
+          <label>P (kPa)<input id="a_p" type="number" step="0.1" value="101.325" /></label>
+          <label>模式
+            <select id="a_mode"><option value="rh">相对湿度</option><option value="twb">湿球</option><option value="tdew">露点</option></select>
+          </label>
+          <label>湿度值<input id="a_hum" type="number" step="0.01" value="0.5" /></label>
+        </fieldset>
+        <fieldset>
+          <legend>气流 B</legend>
+          <label>干空气流量 mda<input id="b_mda" type="number" step="0.1" value="2.0" /></label>
+          <label>T (°C)<input id="b_t" type="number" step="0.1" value="10" /></label>
+          <label>P (kPa)<input id="b_p" type="number" step="0.1" value="101.325" /></label>
+          <label>模式
+            <select id="b_mode"><option value="rh">相对湿度</option><option value="twb">湿球</option><option value="tdew">露点</option></select>
+          </label>
+          <label>湿度值<input id="b_hum" type="number" step="0.01" value="0.8" /></label>
+        </fieldset>
+      </div>
+
+      <table id="mixTable" class="result">
+        <thead><tr><th>Tm</th><th>Wm</th><th>hm</th><th>φm</th></tr></thead>
+        <tbody><tr><td colspan="4" class="hint">点「混合 A + B」</td></tr></tbody>
+      </table>
+      <p id="mixError" class="error"></p>
+    </section>
+
+    <section class="card">
+      <h2>③ T–W 示意图</h2>
+      <p class="sub">坐标来自接口返回 (T, W)，非焓湿图。</p>
+      <svg id="chart" viewBox="0 0 400 300" preserveAspectRatio="xMidYMid meet"></svg>
+    </section>
+  </main>
+
+  <script src="app.js"></script>
+</body>
+</html>
