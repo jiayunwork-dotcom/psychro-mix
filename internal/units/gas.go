@@ -15,7 +15,7 @@ func Enthalpy(T, W float64) float64 {
 //
 //	T = (h - Hfg0*W) / (CpDA + CpV*W)
 func TemperatureFromEnthalpy(h, W float64) float64 {
-	return applyT((h - Hfg0*W) / (CpDA + CpV*W))
+	return (h - Hfg0*W) / (CpDA + CpV*W)
 }
 
 // SpecificVolume returns the moist-air specific volume (m³/kg_da) at
