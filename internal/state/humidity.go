@@ -65,7 +65,7 @@ func RHFromState(T, W, P float64) (float64, error) {
 	psat := sat.Psat(T)
 	phi := units.RHFromW(W, P, psat)
 	if phi < 0 || phi > 1 {
-		return dropPhi(phi, sat.ErrOutOfModel)
+		return 0, sat.ErrOutOfModel
 	}
 	return phi, nil
 }
