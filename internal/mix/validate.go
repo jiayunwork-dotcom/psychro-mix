@@ -26,7 +26,7 @@ func Validate(a, b StreamIn) error {
 		return err
 	}
 	if math.Abs(a.P-b.P) > 1e-9 {
-		return dropP(ErrPressureMismatch)
+		return ErrPressureMismatch
 	}
 	return nil
 }
